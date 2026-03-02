@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta Obra</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CORPO */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #0077ff, #ff6b00);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 20px;
+}
+
+/* SEÇÕES */
+section {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 40px;
+    color: #0077ff;
+}
+
+/* SERVIÇOS */
+.servicos {
+    background: #eef4ff;
+}
+
+.servicos-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* BOTÕES DOS SERVIÇOS */
+.servico-btn {
+    padding: 20px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    min-width: 220px;
+}
+
+.servico-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* BOTÃO COM DEGRADÊ (PADRÃO) */
+.destaque {
+    background: linear-gradient(135deg, #0077ff, #ff6b00);
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.destaque:hover {
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* FOOTER */
+footer {
+    background: #111827;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    .servicos-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Conecta Obra</h1>
+    <p>Escolha o serviço e fale direto conosco no WhatsApp</p>
+</header>
+
+<section class="servicos">
+    <h2>Escolha o Serviço</h2>
+
+    <div class="servicos-container">
+        <button class="servico-btn destaque" onclick="enviarWhats('Reforma')">Reforma</button>
+        <button class="servico-btn" onclick="enviarWhats('Assentamento de Piso')">Assentamento de Piso</button>
+        <button class="servico-btn" onclick="enviarWhats('Construção de Muro')">Construção de Muro</button>
+        <button class="servico-btn" onclick="enviarWhats('Reboco')">Reboco</button>
+        <button class="servico-btn" onclick="enviarWhats('Pintura')">Pintura</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 Conecta Obra - Todos os direitos reservados
+</footer>
+
+<script>
+function enviarWhats(servico) {
+    let numero = "5531982560290";
+
+    let mensagem = `Olá! Gostaria de solicitar um orçamento para:
+
+🔨 Serviço: ${servico}
+
+Poderiam me passar mais informações?`;
+
+    let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
